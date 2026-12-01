@@ -2,7 +2,14 @@ const express = require("express");
 const connectDB = require("./config/database");
 const app = express();
 const cookieParser = require("cookie-parser");
+const cors = require("cors");
 
+app.use(
+  cors({
+    origin: "http://localhost:5173",
+    credentials: true,
+  }),
+);
 app.use(express.json());
 app.use(cookieParser());
 
@@ -27,12 +34,6 @@ connectDB()
     console.log("Database cannot be connected!!");
   });
 
-
-
-
-
-
-
 // // Get user by email
 // app.get("/user", async (req, res) =>{
 // 	const userEmail = req.body.emailId;
@@ -53,7 +54,7 @@ connectDB()
 // 		// }
 // 	} catch(err) {
 // 		res.status(400).send("Something went wrong");
-// 	}	
+// 	}
 // });
 
 // // Feed API - GET /feed - get all the users from the database
@@ -63,7 +64,7 @@ connectDB()
 // 		res.send(users);
 // 	} catch(err) {
 // 		res.status(400).send("Something went wrong");
-// 	}	
+// 	}
 // });
 
 // //Delete a user from the database
